@@ -1,0 +1,21 @@
+application:
+  title: Api Email
+  version: 0.0.1
+server:
+  port: 8080
+spring:
+  application:
+    name: API EMAIL
+  mail:
+    properties:
+      email:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+app:
+  queue:
+    name: new.users
+email:
+  fake: ${EMAIL_FAKE}
+  admin: ${EMAIL_ADMIN}
