@@ -1,11 +1,14 @@
 package com.programatriz.email.service;
 
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.programatriz.email.factory.Email;
 import com.programatriz.email.factory.FactoryEmail;
 import com.programatriz.email.model.SendEmail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.slf4j.Marker;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
@@ -22,12 +25,15 @@ public class EmailService {
 
     public boolean send(SendEmail sendEmail){
         try {
+            MDC.put("sendEmail", sendEmail.toString());
             Email email = FactoryEmail.createEmail(sendEmail.typeEmail());
             mailSender.send(email.getMessae(sendEmail.to()));
             return true;
         } catch (Exception e){
-            LOGGER.error("ERRO AO ENVIAR EMAIL  PARA: {}. ERRO: {}",sendEmail.to(), e.getMessage());
+            LOGGER.error("ERRO AO ENVIAR EMAIL {}",sendEmail);
             return false;
+        }finally {
+            MDC.clear();
         }
     }
 }
