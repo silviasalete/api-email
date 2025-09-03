@@ -1,5 +1,7 @@
 package com.programatriz.email.factory;
 
+import com.programatriz.email.model.SendEmail;
+
 import java.util.Map;
 
 public class FactoryEmail {
@@ -11,8 +13,10 @@ public class FactoryEmail {
     private FactoryEmail() {
     }
 
-    public static Email createEmail(String typeEmail){
-        if (!list.containsKey(typeEmail)) return new EmailAdmin();
-        return list.get(typeEmail);
+    public static Email createEmail(SendEmail sendEmail){
+        if (!list.containsKey(sendEmail.getTypeEmail())) return new EmailAdmin();
+        var email = list.get(sendEmail.getTypeEmail());
+        email.to = sendEmail.getTo();
+        return email;
     }
 }

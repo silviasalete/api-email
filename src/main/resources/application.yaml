@@ -13,9 +13,13 @@ spring:
           auth: true
           starttls:
             enable: true
-app:
+rabbitmq:
   queue:
-    name: new.users
+    email:
+      valid:
+        fail: email.valid.fail
+    user:
+      new: new.users
 email:
   fake: ${EMAIL_FAKE}
   admin: ${EMAIL_ADMIN}

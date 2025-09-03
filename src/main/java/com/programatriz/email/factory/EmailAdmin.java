@@ -1,10 +1,9 @@
 package com.programatriz.email.factory;
 
-import com.programatriz.email.model.SendEmail;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 
-public class EmailAdmin implements Email{
+public class EmailAdmin extends Email{
 
     @Value("${email.fake}")
     private String FROM;
@@ -20,11 +19,11 @@ public class EmailAdmin implements Email{
         this.simpleMailMessage.setFrom(FROM);
         this.simpleMailMessage.setSubject("Error send email");
         this.simpleMailMessage.setText("Happened some a error in API_EMAIL to send email");
+        this.simpleMailMessage.setTo(EMAIL_ADMIN);
     }
 
     @Override
-    public SimpleMailMessage getMessae(String to) {
-        this.simpleMailMessage.setTo(EMAIL_ADMIN);
+    public SimpleMailMessage getMessage() {
         return simpleMailMessage;
     }
 }

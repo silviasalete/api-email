@@ -1,10 +1,9 @@
 package com.programatriz.email.factory;
 
-import com.programatriz.email.model.SendEmail;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 
-public class EmailValidCount implements Email{
+public class EmailValidCount extends Email{
 
     @Value("${email.fake}")
     private String FROM;
@@ -18,12 +17,8 @@ public class EmailValidCount implements Email{
         this.simpleMailMessage.setText("Click in link above to active your count");
     }
 
-    public SimpleMailMessage getSimpleMailMessage() {
-        return simpleMailMessage;
-    }
-
     @Override
-    public SimpleMailMessage getMessae(String to) {
+    public SimpleMailMessage getMessage() {
         this.simpleMailMessage.setTo(to);
         return simpleMailMessage;
     }

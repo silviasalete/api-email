@@ -4,7 +4,7 @@ import com.programatriz.email.model.SendEmail;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 
-public class EmailWelcome implements Email{
+public class EmailWelcome extends Email{
 
     @Value("${email.fake}")
     private String FROM;
@@ -19,7 +19,7 @@ public class EmailWelcome implements Email{
     }
 
     @Override
-    public SimpleMailMessage getMessae(String to) {
+    public SimpleMailMessage getMessage() {
         this.simpleMailMessage.setTo(to);
         return simpleMailMessage;
     }

@@ -2,7 +2,15 @@ package com.programatriz.email.factory;
 
 import org.springframework.mail.SimpleMailMessage;
 
-public interface Email {
+public abstract class Email {
 
-    SimpleMailMessage getMessae(String to);
+    public String to;
+    public abstract SimpleMailMessage getMessage();
+    void setTo(String to){
+        this.to = to;
+    };
+
+    public String getTo() {
+        return to;
+    }
 }

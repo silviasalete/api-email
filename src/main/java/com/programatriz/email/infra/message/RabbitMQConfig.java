@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMQConfig {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RabbitMQConfig.class);
-    @Value("${app.queue.name}")
+    @Value("${rabbitmq.queue.email.valid.fail}")
     private String queueName;
 
     @Bean
